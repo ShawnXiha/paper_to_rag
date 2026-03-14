@@ -1,0 +1,146 @@
+# Paper to RAG 配置文件
+
+# Zotero 配置
+zotero:
+  storage_path: "~/Zotero/storage"
+  database_path: "~/Zotero/zotero.sqlite"
+  # 元数据来源优先级: sqlite | bibtex | api
+  metadata_source: "sqlite"
+
+# PDF 提取配置
+extraction:
+  # 提取工具: mineru | docling | marker | pymupdf | unstructured
+  pdf_tool: "mineru"
+  # OCR 工具: paddleocr | tesseract
+  ocr_tool: "paddleocr"
+  # 是否启用 OCR
+  ocr_enabled: true
+  # OCR 缓存目录
+  ocr_cache_dir: "data/cache/ocr"
+  # 提取结果保存目录
+  output_dir: "data/processed"
+
+# 分类配置
+classification:
+  # 分类方法: keyword, embedding, llm
+  methods:
+    - "keyword"
+    - "embedding"
+    # - "llm"  # 可选
+  # 置信度阈值
+  confidence_threshold: 0.7
+  # 各方法权重
+  weights:
+    keyword: 0.4
+    embedding: 0.4
+    llm: 0.2
+
+# 主题配置
+topics:
+  food_processing:
+    name: "食品工艺/加工"
+    keywords:
+      - fermentation
+      - drying
+      - extraction
+      - emulsification
+      - sterilization
+      - packaging
+      - 发酵
+      - 干燥
+      - 提取
+      - 乳液
+      - 灭菌
+      - 包装
+    centroid_path: "data/centroids/food_processing.json"
+
+  food_bioactive:
+    name: "食品功能活性"
+    keywords:
+      - peptide
+      - polyphenol
+      - antioxidant
+      - probiotic
+      - bioavailability
+      - 多肽
+      - 多酚
+      - 抗氧化
+      - 益生菌
+      - 生物利用度
+    centroid_path: "data/centroids/food_bioactive.json"
+
+  llm:
+    name: "大语言模型/RAG/Agent"
+    keywords:
+      - transformer
+      - LLM
+      - RAG
+      - fine-tuning
+      - embeddings
+      - agent
+      - attention
+      - 微调
+      - 嵌入
+      - 智能体
+    centroid_path: "data/centroids/llm.json"
+
+  trading:
+    name: "金融/量化交易"
+    keywords:
+      - trading
+      - market
+      - portfolio
+      - alpha
+      - execution
+      - risk
+      - quant
+      - 交易
+      - 市场
+      - 投资组合
+      - 量化
+    centroid_path: "data/centroids/trading.json"
+
+  other:
+    name: "其他"
+    keywords: []
+    centroid_path: "data/centroids/other.json"
+
+  uncertain:
+    name: "待人工复核"
+    keywords: []
+    centroid_path: "data/centroids/uncertain.json"
+
+# 索引配置
+indexing:
+  # 向量库: qdrant | chroma | faiss
+  vector_store: "qdrant"
+  # Embedding 模型: bge-m3 | gte | jina
+  embedding_model: "bge-m3"
+  # Reranker 模型: bge-reranker-large | bge-reranker-v2-m3
+  reranker_model: "bge-reranker-v2-m3"
+  # 向量数据库路径
+  vector_db_path: "data/indexes/qdrant"
+  # Chunk 大小
+  chunk_size: 512
+  # Chunk 重叠
+  chunk_overlap: 50
+  # 批处理大小
+  batch_size: 10
+
+# 处理配置
+processing:
+  # 最大并发数
+  max_workers: 4
+  # 失败重试次数
+  max_retries: 3
+  # 是否跳过已处理文件
+  skip_existing: true
+  # 是否强制重新处理
+  force_reprocess: false
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "logs/paper-to-rag.log"
+  rotation: "10 MB"
+  retention: "7 days"
